@@ -1,0 +1,54 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Rehab plan{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'athlete_list' %}">← Back to athletes</a>
+<div class="page-head">
+    <div>
+        <h1>Rehab plan · {{ plan.injury.athlete.name }}</h1>
+        <p class="muted">{{ plan.injury.injury_type }} · {{ plan.injury.body_part }}
+            <span class="badge status-{{ plan.status }}">{{ plan.get_status_display }}</span></p>
+    </div>
+    <div class="actions">
+        <a class="btn btn-outline" href="{% url 'progress_view' plan.id %}">View progress</a>
+        <a class="btn" href="{% url 'session_create' plan.id %}">Log session</a>
+    </div>
+</div>
+
+<div class="grid grid-2">
+    <section class="card">
+        <h2>Exercises in plan</h2>
+        <ul class="list">
+        {% for re in rehab_exercises %}
+            <li>
+                <strong>{{ re.exercise.name }}</strong>
+                <span class="muted">{{ re.sets }} × {{ re.reps }} · {{ re.frequency_per_week }}×/week</span>
+            </li>
+        {% empty %}
+            <li class="muted">No exercises added yet</li>
+        {% endfor %}
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Add exercise</h2>
+        <form method="post">
+            {% csrf_token %}
+            <label>Exercise
+                <select name="exercise_id">
+                {% for exercise in exercises %}
+                    <option value="{{ exercise.id }}">{{ exercise.name }}</option>
+                {% empty %}
+                    <option>No exercises found</option>
+                {% endfor %}
+                </select>
+            </label>
+            <div class="row">
+                <label>Sets <input type="number" name="sets" min="1" required></label>
+                <label>Reps <input type="number" name="reps" min="1" required></label>
+                <label>Per week <input type="number" name="frequency_per_week" min="1" required></label>
+            </div>
+            <button class="btn" type="submit">Add exercise</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

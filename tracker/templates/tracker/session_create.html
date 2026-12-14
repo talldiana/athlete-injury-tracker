@@ -1,0 +1,19 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Log session{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'rehabplan_detail' plan.id %}">← Back to rehab plan</a>
+<section class="card form-card">
+    <h1>Log treatment session</h1>
+    <dl class="facts">
+        <dt>Athlete</dt><dd>{{ plan.injury.athlete.name }}</dd>
+        <dt>Injury</dt><dd>{{ plan.injury.injury_type }}</dd>
+    </dl>
+    <form method="post">
+        {% csrf_token %}
+        <label>Pain score (0 = none, 10 = worst) <input type="number" name="pain_score" min="0" max="10" required></label>
+        <label>Duration (minutes) <input type="number" name="duration_minutes" min="1" required></label>
+        <label>Notes <textarea name="notes" rows="4"></textarea></label>
+        <button class="btn" type="submit">Save session</button>
+    </form>
+</section>
+{% endblock %}

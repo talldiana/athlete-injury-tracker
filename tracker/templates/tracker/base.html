@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Injury Tracker{% endblock %} · Athlete Injury Tracker</title>
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="{% url 'athlete_list' %}">Athlete Injury Tracker</a>
+        <nav>
+            <a href="{% url 'athlete_list' %}">Athletes</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a class="btn btn-small" href="{% url 'athlete_create' %}">+ Add athlete</a>
+        </nav>
+    </div>
+</header>
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

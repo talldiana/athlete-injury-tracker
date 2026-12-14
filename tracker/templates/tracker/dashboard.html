@@ -1,0 +1,39 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+    <h1>Active rehab plans</h1>
+</div>
+
+<div class="grid">
+{% for item in dashboard_data %}
+    <section class="card">
+        <div class="card-head">
+            <div>
+                <h2>{{ item.athlete.name }}</h2>
+                <p class="muted">{{ item.athlete.sport }} · {{ item.injury.injury_type }}, {{ item.injury.body_part }}</p>
+            </div>
+            {% if item.ready_to_return %}
+                <span class="badge badge-ready">Ready to return</span>
+            {% else %}
+                <span class="badge status-{{ item.plan.status }}">{{ item.plan.get_status_display }}</span>
+            {% endif %}
+        </div>
+
+        {% if item.latest_session %}
+            <div class="pain">
+                <span class="pain-value">{{ item.latest_session.pain_score }}<small>/10</small></span>
+                <span class="muted">latest pain score<br>{{ item.latest_session.session_date }}</span>
+            </div>
+            {% if item.latest_session.notes %}<p class="notes">{{ item.latest_session.notes }}</p>{% endif %}
+        {% else %}
+            <p class="muted">No sessions logged yet</p>
+        {% endif %}
+
+        <a href="{% url 'rehabplan_detail' item.plan.id %}">View rehab plan →</a>
+    </section>
+{% empty %}
+    <p class="empty">No active rehab plans.</p>
+{% endfor %}
+</div>
+{% endblock %}

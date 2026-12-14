@@ -1,0 +1,65 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Recovery progress{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'rehabplan_detail' plan.id %}">← Back to rehab plan</a>
+<div class="page-head">
+    <div>
+        <h1>Recovery progress · {{ plan.injury.athlete.name }}</h1>
+        <p class="muted">{{ plan.injury.injury_type }} · {{ plan.injury.body_part }}</p>
+    </div>
+</div>
+
+<section class="card">
+    <h2>Pain score over time</h2>
+    <canvas id="progressChart" height="110"></canvas>
+</section>
+
+<section class="card">
+    <h2>Session history</h2>
+    <table>
+        <thead>
+        <tr><th>Date</th><th>Pain score</th><th>Duration</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+        {% for session in sessions %}
+        <tr>
+            <td>{{ session.session_date }}</td>
+            <td>{{ session.pain_score }}/10</td>
+            <td>{{ session.duration_minutes }} min</td>
+            <td>{{ session.notes }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="muted">No sessions logged yet</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    //making the chart https://www.geeksforgeeks.org/data-visualization/data-visualization-using-chartjs-and-django/
+    const ctx = document.getElementById('progressChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line', //line graph
+        data: {
+            labels: {{ dates_json|safe }}, //i have to use safe because django would turn quotes
+            datasets: [{ //y axis
+                label: 'Pain score',
+                data: {{ pain_scores_json|safe }},
+                borderColor: '#0e7c86',
+                backgroundColor: 'rgba(14,124,134,0.12)',
+                fill: true,
+                tension: 0.3,
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { min: 0, max: 10 } //on a scale of 0-10
+            }
+        }
+    });
+</script>
+{% endblock %}

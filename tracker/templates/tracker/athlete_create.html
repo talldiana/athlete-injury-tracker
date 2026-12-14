@@ -1,0 +1,16 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Add athlete{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'athlete_list' %}">← Back to athletes</a>
+<section class="card form-card">
+    <h1>Add new athlete</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>Name <input type="text" name="name" required></label>
+        <label>Age <input type="number" name="age" min="0" required></label>
+        <label>Sport <input type="text" name="sport" required></label>
+        <label>Email <input type="email" name="email" required></label>
+        <button class="btn" type="submit">Save athlete</button>
+    </form>
+</section>
+{% endblock %}
